@@ -1,0 +1,58 @@
+# Flat-struct baseline: HiSAR's variable tokens, mean-pooled without hierarchy;
+# same predictor, objective and training protocol as HiSAR.
+
+data:
+  processed_root: output/mimiciv_2_2_clinjepa_w_units
+  structured_dir: output/mimiciv_2_2_clinjepa_w_units/structured
+  history_size: 12
+  max_windows:
+  val_windows: 2048
+
+model:
+  latent_dim: 512
+
+structured_encoder:
+  metadata_dim: 512
+  demo_hidden_dim: 256
+  max_category_value_id: 2048
+  delta_cap_hours: 72
+  count_cap: 32
+  dropout: 0.1
+  global_pooling: flat_mean
+  concept_pooling: mean
+  category_pooling: mean
+
+predictor:
+  type: adaln
+  hidden_dim: 512
+  depth: 4
+  num_heads: 8
+  dropout: 0.1
+  mlp_ratio: 4
+  max_seq_len: 73
+
+projector:
+  enabled: true
+  hidden_dim: 2048
+  pred_hidden_dim: 2048
+
+loss:
+  prediction_loss: mse
+  sigreg_weight: 0.09
+  sigreg_knots: 17
+  sigreg_num_proj: 1024
+  var_weight: 0.0
+  var_target_std: 1.0
+
+train:
+  precision: bf16
+  batch_size: 128
+  grad_accum_steps: 1
+  learning_rate: 1.0e-4
+  encoder_learning_rate: 1.0e-4
+  predictor_learning_rate: 1.0e-4
+  weight_decay: 1.0e-3
+  warmup_ratio: 0.01
+  min_lr_ratio: 0.1
+  epochs: 10
+  gradient_clip_norm: 1.0

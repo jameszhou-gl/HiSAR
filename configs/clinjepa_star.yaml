@@ -1,0 +1,68 @@
+# Clin-JEPA*: Qwen3-0.6B (LoRA) encoder over hourly state/action text,
+# trained with the same next-latent + SIGReg objective as HiSAR.
+
+data:
+  processed_root: output/mimiciv_2_2_clinjepa_w_units
+  trajectory_index_path: output/mimiciv_2_2_clinjepa_w_units/text/trajectory_index.parquet
+  stay_hour_text_path: output/mimiciv_2_2_clinjepa_w_units/text/stay_hour_text.parquet
+  stay_hour_sequences_path: output/mimiciv_2_2_clinjepa_w_units/text/stay_hour_sequences.parquet
+  unique_text_path: output/mimiciv_2_2_clinjepa_w_units/text/unique_texts.parquet
+  token_cache_dir: output/mimiciv_2_2_clinjepa_w_units/text/token_cache/qwen_qwen3-0.6b/max_length_1024
+  token_num_buckets: 256
+  max_hours: 72
+  history_size: 71
+  val_windows: 2048
+
+text_encoder:
+  model_name: Qwen/Qwen3-0.6B
+  max_length: 1024
+  torch_dtype: bfloat16
+  freeze_base: true
+  gradient_checkpointing: true
+  lora_enabled: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+
+model:
+  latent_dim: 512
+
+predictor:
+  type: interleaved
+  hidden_dim: 512
+  depth: 4
+  num_heads: 8
+  dropout: 0.1
+  max_seq_len: 149
+
+projector:
+  enabled: true
+  hidden_dim: 2048
+  pred_hidden_dim: 2048
+
+loss:
+  prediction_loss: mse
+  sigreg_weight: 0.09
+  sigreg_knots: 17
+  sigreg_num_proj: 1024
+  var_weight: 0.0
+  var_target_std: 1.0
+
+train:
+  precision: bf16
+  batch_size: 2
+  grad_accum_steps: 8
+  learning_rate: 5.0e-5
+  weight_decay: 1.0e-3
+  epochs: 10
+  warmup_ratio: 0.01
+  min_lr_ratio: 0.1
+  gradient_clip_norm: 1.0
+
+wandb:
+  project: ehrwm

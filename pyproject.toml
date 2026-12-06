@@ -1,0 +1,8 @@
+[project]
+name = "hisar"
+version = "1.0.0"
+description = "HiSAR: Hierarchical Patient State-Action Representations for Efficient EHR World Modeling (AAAI-27)."
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["ehrwm", "ehrwm.analysis", "ehrwm.data", "ehrwm.downstream", "ehrwm.models", "ehrwm.training"]
