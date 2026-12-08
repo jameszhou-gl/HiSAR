@@ -87,11 +87,14 @@ Frozen HiSAR and Clin-JEPA\* representations of the first 12 ICU hours are evalu
 If you find our work useful in your research, please consider citing:
 
 ```tex
-@inproceedings{zhou2027hisar,
-      title={HiSAR: Hierarchical Patient State-Action Representations for Efficient EHR World Modeling},
+@misc{zhou2026hisarhierarchicalpatientstateaction,
+      title={HiSAR: Hierarchical Patient State-Action Representations for Efficient EHR World Modeling}, 
       author={Guanglin Zhou and Shaoan Xie and Salman Khan and Sebastiano Barbieri},
-      booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-      year={2027}
+      year={2026},
+      eprint={2612.09456},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.09456}, 
 }
 ```
 
